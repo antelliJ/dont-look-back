@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://coc73m8m31cjy"]
+
+[ext_resource type="Theme" uid="uid://ghd8mrwhsu44" path="res://ui/MenuTheme.tres" id="1_ejwgg"]
+[ext_resource type="Script" uid="uid://d4acbug20yilu" path="res://ui/pause_menu.gd" id="2_ejwgg"]
+
+[node name="PauseMenu" type="Control" unique_id=111389530]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ejwgg")
+script = ExtResource("2_ejwgg")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1240239514]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=1984590434]
+layout_mode = 2
+color = Color(0.22430414, 0.22430411, 0.22430405, 0.40392157)
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer" unique_id=1241621917]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/CenterContainer" unique_id=226730682]
+layout_mode = 2
+theme_override_constants/separation = 31
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=1416342739]
+layout_mode = 2
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ContinueBtn" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=1619433496]
+layout_mode = 2
+text = "Continue"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=1621668955]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/VBoxContainer" unique_id=1566290604]
+layout_mode = 2
+text = "Audio"
+
+[node name="AudioSlider" type="HSlider" parent="MarginContainer/CenterContainer/VBoxContainer/VBoxContainer" unique_id=1268171518]
+layout_mode = 2
+min_value = -99.0
+max_value = 20.0
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=726456775]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/VBoxContainer2" unique_id=1900656912]
+layout_mode = 2
+text = "Audio"
+
+[node name="MusicSlider" type="HSlider" parent="MarginContainer/CenterContainer/VBoxContainer/VBoxContainer2" unique_id=1124469853]
+layout_mode = 2
+min_value = -99.0
+max_value = 20.0
+
+[connection signal="pressed" from="MarginContainer/CenterContainer/VBoxContainer/ContinueBtn" to="." method="_on_continue_btn_pressed"]
+[connection signal="value_changed" from="MarginContainer/CenterContainer/VBoxContainer/VBoxContainer/AudioSlider" to="." method="_on_audio_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/CenterContainer/VBoxContainer/VBoxContainer2/MusicSlider" to="." method="_on_music_slider_value_changed"]

@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3 uid="uid://dgujxdr6gysmi"]
+
+[ext_resource type="FontFile" uid="uid://b3ncnviknvi71" path="res://ui/Kenney Future Narrow.ttf" id="1_g1e2i"]
+
+[resource]
+default_font = ExtResource("1_g1e2i")
+default_font_size = 19
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0.12347304, 0.12347304, 0.12347304, 1)
+Label/constants/outline_size = 1
+Label/fonts/font = ExtResource("1_g1e2i")

@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://c0emtnhgc74mm"]
+
+[ext_resource type="Script" uid="uid://dpaao2nktbvil" path="res://ui/transition.gd" id="1_71j1v"]
+[ext_resource type="Shader" uid="uid://cj6hle2hkblt0" path="res://shader/transition.gdshader" id="2_dky4j"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bqxs6"]
+shader = ExtResource("2_dky4j")
+shader_parameter/playing = 0.0
+shader_parameter/aspect = Vector2(1, 1.777777)
+shader_parameter/numOfTiles = Vector2(32, 18)
+shader_parameter/reverse = false
+shader_parameter/pixelsPerTile = Vector2(4, 4)
+
+[sub_resource type="Gradient" id="Gradient_6wdnc"]
+offsets = PackedFloat32Array(0.472)
+colors = PackedColorArray(0.07815645, 0.07815645, 0.07815645, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wgp3m"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tlw20"]
+width = 1
+height = 1
+noise = SubResource("FastNoiseLite_wgp3m")
+color_ramp = SubResource("Gradient_6wdnc")
+
+[sub_resource type="Animation" id="Animation_wgp3m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BG:material:shader_parameter/playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BG:material:shader_parameter/reverse")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_6wdnc"]
+resource_name = "TransitionIn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BG:material:shader_parameter/playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BG:material:shader_parameter/reverse")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_bqxs6"]
+resource_name = "TransitionOut"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BG:material:shader_parameter/playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BG:material:shader_parameter/reverse")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ajuf8"]
+_data = {
+&"RESET": SubResource("Animation_wgp3m"),
+&"TransitionIn": SubResource("Animation_6wdnc"),
+&"TransitionOut": SubResource("Animation_bqxs6")
+}
+
+[node name="TransitionManager" type="CanvasLayer" unique_id=978667505]
+script = ExtResource("1_71j1v")
+
+[node name="BG" type="TextureRect" parent="." unique_id=1816596681]
+material = SubResource("ShaderMaterial_bqxs6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("NoiseTexture2D_tlw20")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1728888695]
+libraries/ = SubResource("AnimationLibrary_ajuf8")

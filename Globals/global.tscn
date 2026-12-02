@@ -1,6 +1,16 @@
 [gd_scene format=3 uid="uid://xur856lyr6lw"]
 
 [ext_resource type="Script" uid="uid://ceg2tgusrbphb" path="res://Globals/global.gd" id="1_wqdf5"]
+[ext_resource type="Script" uid="uid://dvafq5imdrjk6" path="res://Globals/audio_manager.gd" id="2_2n7ea"]
 
-[node name="Global" type="Node" unique_id=1185346814]
+[node name="Global" type="Node" unique_id=1185346814 node_paths=PackedStringArray("audioManager")]
+process_mode = 3
 script = ExtResource("1_wqdf5")
+audioManager = NodePath("AudioManager")
+
+[node name="AudioManager" type="Node" parent="." unique_id=1090473371]
+script = ExtResource("2_2n7ea")
+
+[node name="BGPlayer" type="AudioStreamPlayer" parent="AudioManager" unique_id=744563813]
+
+[connection signal="finished" from="AudioManager/BGPlayer" to="AudioManager" method="_on_bg_player_finished"]

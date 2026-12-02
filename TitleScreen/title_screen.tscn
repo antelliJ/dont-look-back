@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://ca4elhwtyob0m"]
+
+[ext_resource type="Script" uid="uid://co3sabf2f5ycl" path="res://TitleScreen/title_screen.gd" id="1_xvftn"]
+[ext_resource type="Theme" uid="uid://dgujxdr6gysmi" path="res://ui/Maintheme.tres" id="2_ux371"]
+[ext_resource type="PackedScene" uid="uid://coc73m8m31cjy" path="res://ui/pause_menu.tscn" id="3_ux371"]
+
+[node name="TitleScreen" type="Control" unique_id=579403669]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xvftn")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=524787634]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.40960324, 0.40960327, 0.40960324, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1717392032]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -267.0
+offset_top = 61.0
+offset_right = 267.0
+offset_bottom = 154.0
+grow_horizontal = 2
+theme = ExtResource("2_ux371")
+theme_override_font_sizes/normal_font_size = 48
+text = "Don't Look Back!"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=910905948]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -151.0
+offset_top = 136.0
+offset_right = 151.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="StartBtn" type="Button" parent="VBoxContainer" unique_id=409127536]
+layout_mode = 2
+text = "Start"
+
+[node name="SettingsBtn" type="Button" parent="VBoxContainer" unique_id=1663671118]
+layout_mode = 2
+text = "Settings"
+
+[node name="QuitBtn" type="Button" parent="VBoxContainer" unique_id=1526926234]
+layout_mode = 2
+text = "Quit"
+
+[node name="PauseMenu" parent="." unique_id=111389530 instance=ExtResource("3_ux371")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="VBoxContainer/StartBtn" to="." method="_on_start_btn_pressed"]
+[connection signal="pressed" from="VBoxContainer/SettingsBtn" to="." method="_on_settings_btn_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitBtn" to="." method="_on_quit_btn_pressed"]

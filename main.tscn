@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://ds4xpv64xnl00" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://cc6to084les21" path="res://Assets/ducky.png" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://cpmtybf70fpq" path="res://Player/player.gd" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://bahq0hnctdbt4" path="res://Assets/galileo galilei.png" id="2_lquwl"]
+[ext_resource type="Texture2D" uid="uid://ched5ibtmwbq2" path="res://Assets/pogo.png" id="3_1bvp3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7dm0k"]
 radius = 213.02112
@@ -15,13 +17,30 @@ corner_radius_bottom_right = 210
 corner_radius_bottom_left = 210
 corner_detail = 12
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(404, 82)
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t3m8t"]
 radius = 19.0
 height = 82.0
 
 [node name="Main" type="Node2D" unique_id=487849491 node_paths=PackedStringArray("planets")]
 script = ExtResource("1_0xm2m")
-planets = [NodePath("Planet/Shape")]
+planets = [null]
+
+[node name="Control" type="Control" parent="." unique_id=416898738]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1324026774]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_lquwl")
 
 [node name="Planet" type="StaticBody2D" parent="." unique_id=1782014202]
 
@@ -35,6 +54,41 @@ offset_top = -212.0
 offset_right = 213.0
 offset_bottom = 211.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_t3m8t")
+
+[node name="Planet3" type="StaticBody2D" parent="." unique_id=1304809606]
+position = Vector2(460, -74)
+
+[node name="Shape" type="CollisionShape2D" parent="Planet3" unique_id=1658096495]
+position = Vector2(518, 415)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Shape2" type="CollisionShape2D" parent="Planet3" unique_id=178479822]
+position = Vector2(-10, 591)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Shape3" type="CollisionShape2D" parent="Planet3" unique_id=712665749]
+position = Vector2(926, 145)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Shape4" type="CollisionShape2D" parent="Planet3" unique_id=65783002]
+position = Vector2(454, -135)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Shape5" type="CollisionShape2D" parent="Planet3" unique_id=1087606372]
+position = Vector2(330, -390)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Shape6" type="CollisionShape2D" parent="Planet3" unique_id=790207924]
+position = Vector2(855, -564)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Shape7" type="CollisionShape2D" parent="Planet3" unique_id=748370928]
+position = Vector2(1982, -565)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Shape8" type="CollisionShape2D" parent="Planet3" unique_id=1963676634]
+position = Vector2(1682, -305)
+shape = SubResource("RectangleShape2D_1bvp3")
 
 [node name="Planet2" type="StaticBody2D" parent="." unique_id=440556601]
 
@@ -50,13 +104,25 @@ offset_bottom = 211.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_t3m8t")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1776054695]
+unique_name_in_owner = true
 position = Vector2(503, 170)
 script = ExtResource("2_h2yge")
+super_bounce_force = -800.0
+max_tilt_angle = 60.0
+horizontal_boost = 500.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=282973096]
 shape = SubResource("CapsuleShape2D_t3m8t")
 
+[node name="SpringSprite" type="Sprite2D" parent="Player" unique_id=789991809]
+texture_filter = 1
+position = Vector2(-21.999998, -54)
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("3_1bvp3")
+centered = false
+
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1777207347]
+position = Vector2(-2, -41)
 scale = Vector2(0.135, 0.135)
 texture = ExtResource("1_ig7tw")
 
@@ -65,5 +131,15 @@ position = Vector2(10, -27)
 rect = Rect2(-221, -10, 477, 380)
 show_rect = false
 
+[node name="TensionTime" type="Timer" parent="Player" unique_id=1557341369]
+wait_time = 0.2
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=2007995227]
+zoom = Vector2(1.285, 1.285)
+limit_bottom = 800
+position_smoothing_enabled = true
+
 [connection signal="screen_entered" from="Player/VisibleOnScreenNotifier2D" to="Player" method="_on_visible_on_screen_notifier_2d_screen_entered"]
 [connection signal="screen_exited" from="Player/VisibleOnScreenNotifier2D" to="Player" method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="timeout" from="Player/TensionTime" to="Player" method="_on_tension_time_timeout"]

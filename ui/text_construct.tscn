@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://ddbiwlvra80pi"]
+
+[ext_resource type="Script" uid="uid://drb8h81ultudx" path="res://ui/text_construct.gd" id="1_xhjrv"]
+[ext_resource type="Texture2D" uid="uid://c8v4vbmsalj0v" path="res://Assets/bush.png" id="2_m1ta5"]
+[ext_resource type="LabelSettings" uid="uid://c4vo0hi866rgq" path="res://ui/SpeakerLabelConf.tres" id="3_nms1a"]
+
+[node name="TextConstruct" type="Control" unique_id=113650244]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 432.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xhjrv")
+
+[node name="MainContainer" type="MarginContainer" parent="." unique_id=1509411790]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Panel" type="Panel" parent="MainContainer" unique_id=1353305811]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MainContainer" unique_id=1231274986]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainContainer/MarginContainer" unique_id=64790375]
+layout_mode = 2
+
+[node name="Speaker" type="TextureRect" parent="MainContainer/MarginContainer/HBoxContainer" unique_id=2032418424]
+texture_filter = 3
+layout_mode = 2
+texture = ExtResource("2_m1ta5")
+stretch_mode = 3
+
+[node name="Speech" type="Label" parent="MainContainer/MarginContainer/HBoxContainer" unique_id=179277514]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "d"
+label_settings = ExtResource("3_nms1a")
+autowrap_mode = 3
+clip_text = true
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="End" type="Label" parent="MainContainer/MarginContainer/HBoxContainer" unique_id=1887977744]
+custom_minimum_size = Vector2(41.435, 20)
+layout_mode = 2
+size_flags_vertical = 8
+text = "v"
+label_settings = ExtResource("3_nms1a")
+clip_text = true

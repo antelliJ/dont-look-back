@@ -12,6 +12,17 @@ extends CharacterBody2D
 @export var horizontal_boost: float = 400.0
 @export var air_friction: float = 150.0
 
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+var col_height_default : float = 82.0
+var col_height_sprung : float = 46
+
+@onready var spring_sprite: Sprite2D = $SpringSprite
+var scale_y_default := 2.875
+var scale_y_sprung := 2.28
+var scale_y_target := scale_y_default
+
+var twist_target := 0.0
+
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 
@@ -19,6 +30,9 @@ const JUMP_VELOCITY = -400.0
 var current_tilt: float = 0.0
 
 var is_offscreen : bool = false
+
+# when tension just released a big jump can happen
+var tension_released : bool = false
 
 func reset_char() -> void:
 	position = Vector2(500, 170)
@@ -33,29 +47,93 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+	
+	if Input.is_action_just_pressed("reset"):
+		play_death()
 
 
 	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
-		current_tilt += direction * tilt_speed * delta
-		current_tilt = clamp(current_tilt, -max_tilt_angle, max_tilt_angle)
-	else:
-		current_tilt = move_toward(current_tilt, 0.0, tilt_return_speed * delta)
-		
+	#var direction := Input.get_axis("ui_left", "ui_right")
+	##print(get_viewport().get_mouse_position())
+	#var mouse_percent := get_viewport().get_mouse_position().x / get_viewport().get_visible_rect().size.x
+	#(get_viewport().get_visible_rect().size.x / 4)
+	#mouse_percent = clamp(mouse_percent, 0.25, 0.75)
+	##var direction := remap(mouse_percent, 0.25, 0.75, -1, 1)
+	#
+	#
+	#if direction:
+		#current_tilt += direction * tilt_speed * delta
+		#current_tilt = clamp(current_tilt, -max_tilt_angle, max_tilt_angle)
+	#else:
+		#current_tilt = move_toward(current_tilt, 0.0, tilt_return_speed * delta)
+		#
+	var mouse_position := get_global_mouse_position()
+	#var target_tilt := 0.0
+	
+	var mouse_offset := mouse_position.x - global_position.x
+	
+	var target_tilt := clampf(mouse_offset*0.5, -max_tilt_angle, max_tilt_angle)
+	
+	current_tilt = move_toward(current_tilt, target_tilt, tilt_speed * delta)
+
+	rotation_degrees = current_tilt
 	rotation_degrees = current_tilt
 	
 	velocity.x = move_toward(velocity.x, 0.0, air_friction*delta)
+	var bounce_power := base_bounce_force
+	if Input.is_action_pressed("ui_accept"):
+		#bounce_power = super_bounce_force
+		collision_shape_2d.shape.height = col_height_sprung
+		scale_y_target = scale_y_sprung
+	elif Input.is_action_just_released("ui_accept"):
+		#bounce_power = super_bounce_force
+		tension_released = true
+		$TensionTime.start()
+	else:
+		#bounce_power = base_bounce_force
+		collision_shape_2d.shape.height = col_height_default
+		scale_y_target = scale_y_default
+	bounce_power = super_bounce_force if tension_released else base_bounce_force
+	
+	spring_sprite.scale.y = lerp(spring_sprite.scale.y, scale_y_target, delta*20)
+	
+	
 	
 	#bounce on ground hit
+	#print(velocity.length())
 	if is_on_floor():
-		var bounce_power := super_bounce_force if Input.is_action_pressed("ui_accept") else base_bounce_force
 		
 		var launch_angle := deg_to_rad(current_tilt)
 		velocity.y = cos(launch_angle) * bounce_power
 		velocity.x = sin(launch_angle) * abs(bounce_power) * (horizontal_boost / 450.0)
+	#elif (velocity.length() > 300):
+	else:
+		# move x velocity in dir of tilt multiplied
+		#var launch_angle := deg_to_rad(current_tilt)
+		#velocity.y = cos(launch_angle) * velocity.y
+		#velocity.x = sin(launch_angle) * velocity.x
+		#twist_target = (transform.x * launch_angle * SPEED).x
+		#velocity.x = lerp(velocity.x, twist_target, delta*4)
+		
+		
+		var tilt_ratio := current_tilt / max_tilt_angle
+		var target_x := tilt_ratio * horizontal_boost
+		velocity.x = move_toward(velocity.x, target_x, air_friction * delta)
+		
+		#maybe make these exports?
+		var air_thrust := 200.0
+		var max_air_speed := 900.0
+		var air_drag := 0.2
+		var thrust_direction := Vector2.UP.rotated(rotation)
+		velocity += thrust_direction * air_thrust * delta
+		velocity = velocity.move_toward(Vector2.ZERO, air_drag * delta)
+		
+		if velocity.length() > max_air_speed:
+			velocity = velocity.normalized() * max_air_speed
+		
 	move_and_slide()
+	
+	
 
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
@@ -67,3 +145,11 @@ func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 
 func _on_visible_on_screen_notifier_2d_screen_entered() -> void:
 	is_offscreen = false
+
+
+func _on_tension_time_timeout() -> void:
+	tension_released = false
+
+func set_zoom(value: float) -> void:
+	var desiredZoom := Vector2(value, value)
+	create_tween().tween_property($Camera2D, "zoom", desiredZoom, 0.3)
