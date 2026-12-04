@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dcwkc0ktm7c6j"
+path="res://.godot/imported/truck engine.mp3-2ff4e4d1b2217f75734be593b35165f1.mp3str"
+
+[deps]
+
+source_file="res://audio/sfx/truck engine.mp3"
+dest_files=["res://.godot/imported/truck engine.mp3-2ff4e4d1b2217f75734be593b35165f1.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

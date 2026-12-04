@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://d08ctsdhjdsvi"]
+
+[ext_resource type="Texture2D" uid="uid://c0uleq3aa4gij" path="res://Assets/kenney/tile_0661.png" id="1_3awv4"]
+[ext_resource type="Texture2D" uid="uid://tohd32sakc5k" path="res://Assets/kenney/tile_0660.png" id="2_kwayj"]
+[ext_resource type="Texture2D" uid="uid://dgd3kqg5jgnnu" path="res://Assets/kenney/tile_0623.png" id="3_rmam2"]
+[ext_resource type="Texture2D" uid="uid://dhlidhcbhrjum" path="res://Assets/kenney/tile_0624.png" id="4_u8khc"]
+[ext_resource type="Texture2D" uid="uid://dgn2xdvama54f" path="res://Assets/kenney/tile_0625.png" id="5_5xj7o"]
+[ext_resource type="Texture2D" uid="uid://c4eu0mda15shj" path="res://Assets/kenney/tile_0662.png" id="6_vref7"]
+
+[node name="Node2D" type="Node2D" unique_id=440888606]
+
+[node name="Tile0589" type="Sprite2D" parent="." unique_id=720127016]
+texture_filter = 3
+position = Vector2(80, 80)
+scale = Vector2(10, 10)
+texture = ExtResource("1_3awv4")
+
+[node name="Tile0590" type="Sprite2D" parent="." unique_id=1054514224]
+texture_filter = 3
+position = Vector2(-79.999985, 80)
+scale = Vector2(10, 10)
+texture = ExtResource("2_kwayj")
+
+[node name="Tile0592" type="Sprite2D" parent="." unique_id=1748819097]
+texture_filter = 3
+position = Vector2(-79.999985, -79.999985)
+scale = Vector2(10, 10)
+texture = ExtResource("3_rmam2")
+
+[node name="Tile0593" type="Sprite2D" parent="." unique_id=311193239]
+texture_filter = 3
+position = Vector2(-79.999985, -79.999985)
+scale = Vector2(10, 10)
+texture = ExtResource("3_rmam2")
+
+[node name="Tile0594" type="Sprite2D" parent="." unique_id=334511013]
+texture_filter = 3
+position = Vector2(79.99997, -79.999985)
+scale = Vector2(10, 10)
+texture = ExtResource("4_u8khc")
+
+[node name="Tile0595" type="Sprite2D" parent="." unique_id=1822915643]
+texture_filter = 3
+position = Vector2(239.99998, -79.999985)
+scale = Vector2(10, 10)
+texture = ExtResource("5_5xj7o")
+
+[node name="Tile0591" type="Sprite2D" parent="." unique_id=551349601]
+texture_filter = 3
+position = Vector2(240, 80)
+scale = Vector2(10, 10)
+texture = ExtResource("6_vref7")

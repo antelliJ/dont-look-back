@@ -21,6 +21,9 @@ signal pauseGameSignal(open:bool)
 var zoomCutscene := 1.285
 var zoomGameplay := 0.55
 
+var level : int = 0
+var play_cutscenes : bool = true
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	toggle_settings.connect(toggle_settings_view)
@@ -39,6 +42,7 @@ func toggle_pause(toOpen:bool)->void:
 	gamePaused = !gamePaused
 	#pause_menu.visible = gamePaused
 	get_tree().paused = gamePaused
+	toggle_settings_view()
 	
 func toggle_settings_view() -> void:
 	if !settings_open:
@@ -54,8 +58,14 @@ func toggle_settings_view() -> void:
 		settings_open = false
 
 func start_game() -> void:
-	var game_scene : String = "res://main.tscn"
-	Transition.playTransitionPath(game_scene)
+	level = 0
+	if level == 0:
+		if play_cutscenes:
+			var game_scene : String = "res://street/entryCutscene.tscn"
+			Transition.playTransitionPath(game_scene)
+		else:
+			var game_scene : String = "res://main.tscn"
+			Transition.playTransitionPath(game_scene)
 
 func _on_continue_btn_pressed() -> void:
 	gamePaused = false

@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://ceg2tgusrbphb" path="res://Globals/global.gd" id="1_wqdf5"]
 [ext_resource type="Script" uid="uid://dvafq5imdrjk6" path="res://Globals/audio_manager.gd" id="2_2n7ea"]
+[ext_resource type="PackedScene" uid="uid://coc73m8m31cjy" path="res://ui/pause_menu.tscn" id="2_c6r48"]
 
 [node name="Global" type="Node" unique_id=1185346814 node_paths=PackedStringArray("audioManager")]
 process_mode = 3
 script = ExtResource("1_wqdf5")
 audioManager = NodePath("AudioManager")
+settings_scene = ExtResource("2_c6r48")
 
 [node name="AudioManager" type="Node" parent="." unique_id=1090473371]
 script = ExtResource("2_2n7ea")

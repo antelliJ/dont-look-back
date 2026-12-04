@@ -1,0 +1,220 @@
+[gd_scene format=3 uid="uid://cku7etarv2ht6"]
+
+[ext_resource type="Script" uid="uid://igfny8572d6d" path="res://street/entry_cutscene.gd" id="1_crcsm"]
+[ext_resource type="PackedScene" uid="uid://cgt8lqwh2ct6s" path="res://street/testTilemap.tscn" id="1_mq2tp"]
+[ext_resource type="Texture2D" uid="uid://0yih7bwusolk" path="res://Assets/truck.png" id="2_np4j8"]
+[ext_resource type="Texture2D" uid="uid://b687dm1n3mvm5" path="res://Assets/kenney/boxClosed.png" id="3_crcsm"]
+[ext_resource type="Texture2D" uid="uid://c5eplamiswu2g" path="res://Assets/kenney/boxOpen.png" id="4_ffmoq"]
+[ext_resource type="Texture2D" uid="uid://cvj758svli316" path="res://Assets/toy logo.png" id="6_ffmoq"]
+[ext_resource type="AudioStream" uid="uid://dcwkc0ktm7c6j" path="res://audio/sfx/truck engine.mp3" id="7_e46gk"]
+
+[sub_resource type="Animation" id="Animation_np4j8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StreetTilemap:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BoxClosed:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(542, 644)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BoxClosed:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Truck:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1001.0001, 588)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Truck:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_crcsm"]
+resource_name = "boxFalloff"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StreetTilemap:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5.8333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -5000.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.8666667, 3.3, 5.53, 5.8333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"apply_shake"
+}, {
+"args": [],
+"method": &"apply_shake"
+}, {
+"args": [],
+"method": &"apply_shake"
+}, {
+"args": [],
+"method": &"stop_small_shakes"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BoxClosed:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.96666664, 1.0666667, 3.3, 3.4333334, 5.4333334, 5.5333333, 5.6666665, 5.733333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(542, 644), Vector2(534.89, 644), Vector2(534.89, 644), Vector2(514.945, 654.5), Vector2(514.945, 654.5), Vector2(476.405, 620.47), Vector2(420, 690), Vector2(392.33, 795.955)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BoxClosed:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.96666664, 1.0666667, 3.3333333, 3.4333334, 5.366667, 5.4333334, 5.5333333, 5.633333, 5.7, 5.766667, 5.8, 5.866667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.07330382858376164, 0.073303826, -0.16231562043547285, -0.16231562, -0.38222710618675776, 0.3525565089028544, -0.23212879051524604, 4.529129408925285, 0.04712389, -0.32114058236695625, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Truck:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(5.6666665, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1001.0001, 588), Vector2(2601, 588)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Truck:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(5.9333334, 6.0333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ffmoq"]
+_data = {
+&"RESET": SubResource("Animation_np4j8"),
+&"boxFalloff": SubResource("Animation_crcsm")
+}
+
+[node name="Scene" type="Node2D" unique_id=1622297712]
+texture_filter = 3
+script = ExtResource("1_crcsm")
+
+[node name="StreetTilemap" parent="." unique_id=1853189120 instance=ExtResource("1_mq2tp")]
+scale = Vector2(10, 10)
+
+[node name="Truck" type="Sprite2D" parent="." unique_id=1856986366]
+texture_filter = 3
+position = Vector2(1001.0001, 588)
+scale = Vector2(20, 20)
+texture = ExtResource("2_np4j8")
+
+[node name="BoxClosed4" type="Sprite2D" parent="Truck" unique_id=284544858]
+position = Vector2(-20.300001, 6.9000015)
+scale = Vector2(0.34999996, 0.34999996)
+texture = ExtResource("3_crcsm")
+
+[node name="BoxClosed3" type="Sprite2D" parent="Truck" unique_id=1983969645]
+position = Vector2(-24.450005, 6.9000015)
+scale = Vector2(0.34999996, 0.34999996)
+texture = ExtResource("3_crcsm")
+
+[node name="BoxClosed2" type="Sprite2D" parent="Truck" unique_id=259470365]
+visible = false
+position = Vector2(-17.750004, 6.9000015)
+scale = Vector2(0.34999996, 0.34999996)
+texture = ExtResource("4_ffmoq")
+
+[node name="ToyLogo" type="Sprite2D" parent="Truck" unique_id=1957879009]
+position = Vector2(-4.600006, -2.25)
+scale = Vector2(0.27299997, 0.27299997)
+texture = ExtResource("6_ffmoq")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Truck" unique_id=72683805]
+stream = ExtResource("7_e46gk")
+volume_db = -22.392
+pitch_scale = 0.77
+autoplay = true
+max_distance = 1500.0
+
+[node name="BoxClosed" type="Sprite2D" parent="." unique_id=1282106950]
+z_index = 1
+position = Vector2(542, 644)
+scale = Vector2(7, 7)
+texture = ExtResource("3_crcsm")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=692541875]
+position = Vector2(794, 575)
+offset = Vector2(4, -3)
+zoom = Vector2(1.17, 1.17)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1096175577]
+libraries/ = SubResource("AnimationLibrary_ffmoq")

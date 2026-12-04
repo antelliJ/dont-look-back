@@ -1,8 +1,23 @@
 [gd_scene format=3 uid="uid://ca4elhwtyob0m"]
 
 [ext_resource type="Script" uid="uid://co3sabf2f5ycl" path="res://TitleScreen/title_screen.gd" id="1_xvftn"]
+[ext_resource type="Texture2D" uid="uid://bahq0hnctdbt4" path="res://Assets/galileo galilei.png" id="2_j0m2k"]
+[ext_resource type="Shader" uid="uid://b0oyhlp2p2vbi" path="res://TitleScreen/title_screen_shader.gdshader" id="2_ka7ac"]
 [ext_resource type="Theme" uid="uid://dgujxdr6gysmi" path="res://ui/Maintheme.tres" id="2_ux371"]
 [ext_resource type="PackedScene" uid="uid://coc73m8m31cjy" path="res://ui/pause_menu.tscn" id="3_ux371"]
+[ext_resource type="Script" uid="uid://x7saiqnw671w" path="res://ui/fakePlayer.gd" id="4_0k6bx"]
+[ext_resource type="Texture2D" uid="uid://ched5ibtmwbq2" path="res://Assets/pogo.png" id="5_ka7ac"]
+[ext_resource type="Texture2D" uid="uid://cc6to084les21" path="res://Assets/ducky.png" id="6_5d78q"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xhjrv"]
+shader = ExtResource("2_ka7ac")
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t3m8t"]
+radius = 19.0
+height = 82.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j0m2k"]
+size = Vector2(1145, 24)
 
 [node name="TitleScreen" type="Control" unique_id=579403669]
 layout_mode = 3
@@ -13,14 +28,32 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_xvftn")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=524787634]
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=770225998]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.40960324, 0.40960327, 0.40960324, 1)
+color = Color(0.13790229, 0.687148, 0.89668125, 1)
+
+[node name="GalileoGalilei" type="TextureRect" parent="." unique_id=451837820]
+layout_mode = 0
+offset_left = -106.0
+offset_top = -47.0
+offset_right = 1260.0
+offset_bottom = 721.0
+texture = ExtResource("2_j0m2k")
+
+[node name="ShaderRect" type="ColorRect" parent="." unique_id=524787634]
+material = SubResource("ShaderMaterial_xhjrv")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.38782567, 0.4196335, 0.37547132, 1)
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1717392032]
 layout_mode = 1
@@ -65,8 +98,45 @@ text = "Quit"
 
 [node name="PauseMenu" parent="." unique_id=111389530 instance=ExtResource("3_ux371")]
 visible = false
-layout_mode = 1
+
+[node name="FakePlayer" type="CharacterBody2D" parent="." unique_id=1518726815]
+position = Vector2(940, 323)
+script = ExtResource("4_0k6bx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FakePlayer" unique_id=1528041597]
+shape = SubResource("CapsuleShape2D_t3m8t")
+
+[node name="SpringSprite" type="Sprite2D" parent="FakePlayer" unique_id=415984244]
+texture_filter = 1
+position = Vector2(-21.999998, -54)
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("5_ka7ac")
+centered = false
+
+[node name="Sprite2D" type="Sprite2D" parent="FakePlayer" unique_id=605164062]
+position = Vector2(-2, -41)
+scale = Vector2(0.135, 0.135)
+texture = ExtResource("6_5d78q")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="FakePlayer" unique_id=845091991]
+position = Vector2(10, -27)
+rect = Rect2(-221, -10, 477, 380)
+show_rect = false
+
+[node name="TensionTime" type="Timer" parent="FakePlayer" unique_id=1696580096]
+wait_time = 0.2
+one_shot = true
+
+[node name="PlayerBounds" type="StaticBody2D" parent="." unique_id=2095524420]
+
+[node name="Shape" type="CollisionShape2D" parent="PlayerBounds" unique_id=662231661]
+visible = false
+position = Vector2(576.5, 394)
+shape = SubResource("RectangleShape2D_j0m2k")
 
 [connection signal="pressed" from="VBoxContainer/StartBtn" to="." method="_on_start_btn_pressed"]
 [connection signal="pressed" from="VBoxContainer/SettingsBtn" to="." method="_on_settings_btn_pressed"]
 [connection signal="pressed" from="VBoxContainer/QuitBtn" to="." method="_on_quit_btn_pressed"]
+[connection signal="screen_entered" from="FakePlayer/VisibleOnScreenNotifier2D" to="FakePlayer" method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="FakePlayer/VisibleOnScreenNotifier2D" to="FakePlayer" method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="timeout" from="FakePlayer/TensionTime" to="FakePlayer" method="_on_tension_time_timeout"]

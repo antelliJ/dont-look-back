@@ -1,24 +1,17 @@
 [gd_scene format=3 uid="uid://ddbiwlvra80pi"]
 
 [ext_resource type="Script" uid="uid://drb8h81ultudx" path="res://ui/text_construct.gd" id="1_xhjrv"]
-[ext_resource type="Texture2D" uid="uid://c8v4vbmsalj0v" path="res://Assets/bush.png" id="2_m1ta5"]
+[ext_resource type="Texture2D" uid="uid://cc6to084les21" path="res://Assets/ducky.png" id="2_xhjrv"]
 [ext_resource type="LabelSettings" uid="uid://c4vo0hi866rgq" path="res://ui/SpeakerLabelConf.tres" id="3_nms1a"]
 
-[node name="TextConstruct" type="Control" unique_id=113650244]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 432.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="TextConstruct" type="CanvasLayer" unique_id=96617565]
 script = ExtResource("1_xhjrv")
 
 [node name="MainContainer" type="MarginContainer" parent="." unique_id=1509411790]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 473.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 15
@@ -40,9 +33,11 @@ layout_mode = 2
 
 [node name="Speaker" type="TextureRect" parent="MainContainer/MarginContainer/HBoxContainer" unique_id=2032418424]
 texture_filter = 3
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-texture = ExtResource("2_m1ta5")
-stretch_mode = 3
+texture = ExtResource("2_xhjrv")
+expand_mode = 5
+stretch_mode = 5
 
 [node name="Speech" type="Label" parent="MainContainer/MarginContainer/HBoxContainer" unique_id=179277514]
 layout_mode = 2

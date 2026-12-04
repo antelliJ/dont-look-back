@@ -2,144 +2,144 @@
 
 [ext_resource type="Script" uid="uid://ds4xpv64xnl00" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://cc6to084les21" path="res://Assets/ducky.png" id="1_ig7tw"]
-[ext_resource type="Script" uid="uid://cpmtybf70fpq" path="res://Player/player.gd" id="2_h2yge"]
-[ext_resource type="Texture2D" uid="uid://bahq0hnctdbt4" path="res://Assets/galileo galilei.png" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://cgt8lqwh2ct6s" path="res://street/testTilemap.tscn" id="2_7mycd"]
 [ext_resource type="Texture2D" uid="uid://ched5ibtmwbq2" path="res://Assets/pogo.png" id="3_1bvp3"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_7dm0k"]
-radius = 213.02112
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t3m8t"]
-bg_color = Color(0.34656554, 0.6611485, 0.6607261, 1)
-corner_radius_top_left = 210
-corner_radius_top_right = 210
-corner_radius_bottom_right = 210
-corner_radius_bottom_left = 210
-corner_detail = 12
+[ext_resource type="PackedScene" uid="uid://bli8r52ijrgev" path="res://Player/player.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://ddbiwlvra80pi" path="res://ui/text_construct.tscn" id="5_7mycd"]
+[ext_resource type="Texture2D" uid="uid://cicx31pe3odan" path="res://Assets/pogo-stick.png" id="6_5vw27"]
+[ext_resource type="Texture2D" uid="uid://c5eplamiswu2g" path="res://Assets/kenney/boxOpen.png" id="6_272bh"]
+[ext_resource type="Texture2D" uid="uid://b1oh2ttg3n5jv" path="res://Assets/keyset/cursor-movement.png" id="9_4c57u"]
+[ext_resource type="Texture2D" uid="uid://b8xmhfraeayji" path="res://Assets/keyset/space key.png" id="10_efxa6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
 size = Vector2(404, 82)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t3m8t"]
-radius = 19.0
-height = 82.0
-
-[node name="Main" type="Node2D" unique_id=487849491 node_paths=PackedStringArray("planets")]
+[node name="Main" type="Node2D" unique_id=487849491]
+texture_filter = 3
 script = ExtResource("1_0xm2m")
-planets = [null]
 
-[node name="Control" type="Control" parent="." unique_id=416898738]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1324026774]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("2_lquwl")
-
-[node name="Planet" type="StaticBody2D" parent="." unique_id=1782014202]
-
-[node name="Shape" type="CollisionShape2D" parent="Planet" unique_id=395595146]
-position = Vector2(518, 446)
-shape = SubResource("CircleShape2D_7dm0k")
-
-[node name="Panel" type="Panel" parent="Planet/Shape" unique_id=183742854]
-offset_left = -211.0
-offset_top = -212.0
-offset_right = 213.0
-offset_bottom = 211.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_t3m8t")
+[node name="StreetTilemap" parent="." unique_id=1853189120 instance=ExtResource("2_7mycd")]
+texture_filter = 3
+scale = Vector2(8, 8)
 
 [node name="Planet3" type="StaticBody2D" parent="." unique_id=1304809606]
 position = Vector2(460, -74)
 
 [node name="Shape" type="CollisionShape2D" parent="Planet3" unique_id=1658096495]
-position = Vector2(518, 415)
+position = Vector2(1019, 408)
 shape = SubResource("RectangleShape2D_1bvp3")
+one_way_collision = true
+one_way_collision_margin = 18.0
 
 [node name="Shape2" type="CollisionShape2D" parent="Planet3" unique_id=178479822]
-position = Vector2(-10, 591)
+position = Vector2(2439, -144)
 shape = SubResource("RectangleShape2D_1bvp3")
+one_way_collision = true
+one_way_collision_margin = 100.0
 
 [node name="Shape3" type="CollisionShape2D" parent="Planet3" unique_id=712665749]
 position = Vector2(926, 145)
 shape = SubResource("RectangleShape2D_1bvp3")
+one_way_collision = true
+one_way_collision_margin = 100.0
 
 [node name="Shape4" type="CollisionShape2D" parent="Planet3" unique_id=65783002]
 position = Vector2(454, -135)
 shape = SubResource("RectangleShape2D_1bvp3")
+one_way_collision = true
+one_way_collision_margin = 100.0
 
 [node name="Shape5" type="CollisionShape2D" parent="Planet3" unique_id=1087606372]
 position = Vector2(330, -390)
 shape = SubResource("RectangleShape2D_1bvp3")
+one_way_collision = true
+one_way_collision_margin = 100.0
 
 [node name="Shape6" type="CollisionShape2D" parent="Planet3" unique_id=790207924]
 position = Vector2(855, -564)
 shape = SubResource("RectangleShape2D_1bvp3")
+one_way_collision = true
+one_way_collision_margin = 100.0
 
 [node name="Shape7" type="CollisionShape2D" parent="Planet3" unique_id=748370928]
 position = Vector2(1982, -565)
 shape = SubResource("RectangleShape2D_1bvp3")
+one_way_collision = true
+one_way_collision_margin = 100.0
 
 [node name="Shape8" type="CollisionShape2D" parent="Planet3" unique_id=1963676634]
 position = Vector2(1682, -305)
 shape = SubResource("RectangleShape2D_1bvp3")
+one_way_collision = true
+one_way_collision_margin = 100.0
 
-[node name="Planet2" type="StaticBody2D" parent="." unique_id=440556601]
-
-[node name="Shape" type="CollisionShape2D" parent="Planet2" unique_id=2090418520]
-position = Vector2(213, 863)
-shape = SubResource("CircleShape2D_7dm0k")
-
-[node name="Panel" type="Panel" parent="Planet2/Shape" unique_id=1287228800]
-offset_left = -211.0
-offset_top = -212.0
-offset_right = 213.0
-offset_bottom = 211.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_t3m8t")
-
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1776054695]
+[node name="Player" parent="." unique_id=1518726815 instance=ExtResource("4_1bvp3")]
 unique_name_in_owner = true
-position = Vector2(503, 170)
-script = ExtResource("2_h2yge")
-super_bounce_force = -800.0
-max_tilt_angle = 60.0
-horizontal_boost = 500.0
+position = Vector2(211, 591)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=282973096]
-shape = SubResource("CapsuleShape2D_t3m8t")
+[node name="TextConstruct" parent="." unique_id=113650244 instance=ExtResource("5_7mycd")]
 
-[node name="SpringSprite" type="Sprite2D" parent="Player" unique_id=789991809]
-texture_filter = 1
-position = Vector2(-21.999998, -54)
-scale = Vector2(2.875, 2.875)
-texture = ExtResource("3_1bvp3")
-centered = false
+[node name="BoxOpen" type="Sprite2D" parent="." unique_id=1898427119]
+position = Vector2(-231.99998, 608.00006)
+rotation = 1.3962634
+scale = Vector2(10, 10)
+texture = ExtResource("6_272bh")
 
-[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1777207347]
-position = Vector2(-2, -41)
-scale = Vector2(0.135, 0.135)
+[node name="Scraps" type="Node2D" parent="." unique_id=2114897063]
+
+[node name="Duck2" type="Sprite2D" parent="Scraps" unique_id=1775499456]
+position = Vector2(-103, 626)
+rotation = -3.0755322
+scale = Vector2(0.120000005, 0.120000005)
 texture = ExtResource("1_ig7tw")
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="Player" unique_id=989981999]
-position = Vector2(10, -27)
-rect = Rect2(-221, -10, 477, 380)
-show_rect = false
+[node name="Duck3" type="Sprite2D" parent="Scraps" unique_id=2050926170]
+position = Vector2(-195.00002, 626)
+rotation = 0.5320692
+scale = Vector2(0.084915474, 0.084915474)
+texture = ExtResource("1_ig7tw")
 
-[node name="TensionTime" type="Timer" parent="Player" unique_id=1557341369]
-wait_time = 0.2
-one_shot = true
+[node name="Duck4" type="Sprite2D" parent="Scraps" unique_id=1649201272]
+position = Vector2(-178.99997, 654.00006)
+rotation = -0.57672095
+scale = Vector2(0.084915474, 0.084915474)
+texture = ExtResource("1_ig7tw")
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=2007995227]
-zoom = Vector2(1.285, 1.285)
-limit_bottom = 800
-position_smoothing_enabled = true
+[node name="Pogo" type="Sprite2D" parent="Scraps" unique_id=216613333]
+position = Vector2(-137.99998, 635)
+rotation = 1.3962634
+scale = Vector2(4.89, 4.89)
+texture = ExtResource("6_5vw27")
 
-[connection signal="screen_entered" from="Player/VisibleOnScreenNotifier2D" to="Player" method="_on_visible_on_screen_notifier_2d_screen_entered"]
-[connection signal="screen_exited" from="Player/VisibleOnScreenNotifier2D" to="Player" method="_on_visible_on_screen_notifier_2d_screen_exited"]
-[connection signal="timeout" from="Player/TensionTime" to="Player" method="_on_tension_time_timeout"]
+[node name="BoxOpen4" type="Sprite2D" parent="Scraps/Pogo" unique_id=1375195857]
+show_behind_parent = true
+position = Vector2(1.3211632, 2.8730628)
+scale = Vector2(0.195, 0.29)
+texture = ExtResource("3_1bvp3")
+
+[node name="Pogo2" type="Sprite2D" parent="Scraps" unique_id=991034279]
+position = Vector2(-283.00003, 644)
+rotation = 0.58796215
+scale = Vector2(4.89, 4.89)
+texture = ExtResource("6_5vw27")
+
+[node name="BoxOpen4" type="Sprite2D" parent="Scraps/Pogo2" unique_id=2013697466]
+show_behind_parent = true
+position = Vector2(1.3211632, 2.8730628)
+scale = Vector2(0.195, 0.29)
+texture = ExtResource("3_1bvp3")
+
+[node name="Duck" type="Sprite2D" parent="Scraps" unique_id=1001857469]
+position = Vector2(-149, 639.99994)
+rotation = -1.1082841
+scale = Vector2(0.08767238, 0.08767238)
+texture = ExtResource("1_ig7tw")
+
+[node name="CursorMovement" type="Sprite2D" parent="." unique_id=202878722]
+position = Vector2(692, 195)
+texture = ExtResource("9_4c57u")
+
+[node name="SpaceKey" type="Sprite2D" parent="." unique_id=1483297160]
+position = Vector2(895, 202)
+scale = Vector2(0.185, 0.185)
+texture = ExtResource("10_efxa6")

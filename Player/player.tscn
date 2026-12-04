@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bli8r52ijrgev"]
+
+[ext_resource type="Script" uid="uid://cpmtybf70fpq" path="res://Player/player.gd" id="1_btcbx"]
+[ext_resource type="Texture2D" uid="uid://ched5ibtmwbq2" path="res://Assets/pogo.png" id="2_gwnis"]
+[ext_resource type="Texture2D" uid="uid://cc6to084les21" path="res://Assets/ducky.png" id="3_k53q1"]
+[ext_resource type="Texture2D" uid="uid://cicx31pe3odan" path="res://Assets/pogo-stick.png" id="4_gwnis"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t3m8t"]
+radius = 19.0
+height = 82.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1518726815]
+script = ExtResource("1_btcbx")
+super_bounce_force = -800.0
+max_tilt_angle = 60.0
+horizontal_boost = 500.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1528041597]
+shape = SubResource("CapsuleShape2D_t3m8t")
+
+[node name="SpringSprite" type="Sprite2D" parent="." unique_id=415984244]
+texture_filter = 1
+position = Vector2(-21.999998, -54)
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("2_gwnis")
+centered = false
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=605164062]
+position = Vector2(-11, -63)
+scale = Vector2(0.135, 0.135)
+texture = ExtResource("3_k53q1")
+
+[node name="SpringSprite2" type="Sprite2D" parent="." unique_id=1748539143]
+visible = false
+texture_filter = 1
+position = Vector2(-37.000004, -92)
+scale = Vector2(5.125, 5.125)
+texture = ExtResource("4_gwnis")
+centered = false
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=845091991]
+position = Vector2(10, -27)
+rect = Rect2(-221, -10, 477, 380)
+show_rect = false
+
+[node name="TensionTime" type="Timer" parent="." unique_id=1696580096]
+wait_time = 0.2
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=664252874]
+zoom = Vector2(1.285, 1.285)
+limit_bottom = 800
+position_smoothing_enabled = true
+
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="timeout" from="TensionTime" to="." method="_on_tension_time_timeout"]

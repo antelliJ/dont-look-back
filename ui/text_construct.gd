@@ -1,10 +1,11 @@
-extends Control
+extends CanvasLayer
+class_name textConstruct
 
 
-@onready var main_container = $MainContainer
-@onready var start = $MainContainer/MarginContainer/HBoxContainer/Speaker
-@onready var label = $MainContainer/MarginContainer/HBoxContainer/Speech
-@onready var end = $MainContainer/MarginContainer/HBoxContainer/End
+@onready var main_container :Control= $MainContainer
+@onready var start : TextureRect = $MainContainer/MarginContainer/HBoxContainer/Speaker
+@onready var label :Label= $MainContainer/MarginContainer/HBoxContainer/Speech
+@onready var end :Label= $MainContainer/MarginContainer/HBoxContainer/End
 const CHAR_READ_SPEED = .05
 
 enum State {
@@ -48,10 +49,10 @@ func _process(delta):
 				hide_textbox()
 
 
-func change_state(new_state):
+func change_state(new_state: State):
 	current_state = new_state
 	
-func queue_text(next_text):
+func queue_text(next_text: String):
 	text_queue.push_back(next_text)
 
 func hide_textbox():
@@ -63,9 +64,11 @@ func show_textbox():
 	main_container.show()
 
 #only call once is ready
-func add_speaker(image_path):
+func add_speaker(image_path : String):
 	if start != null:
-		start.texture.resource_path = image_path
+		var texture := load(image_path)
+		#texture.get_image()
+		start.texture = texture
 
 func display_text():
 	var next_text = text_queue.pop_front()

@@ -87,6 +87,7 @@ func _physics_process(delta: float) -> void:
 		scale_y_target = scale_y_sprung
 	elif Input.is_action_just_released("ui_accept"):
 		#bounce_power = super_bounce_force
+		Global.audioManager.play("res://audio/sfx/cork_stabbed.wav")
 		tension_released = true
 		$TensionTime.start()
 	else:
