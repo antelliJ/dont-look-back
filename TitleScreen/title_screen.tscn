@@ -6,6 +6,7 @@
 [ext_resource type="Theme" uid="uid://dgujxdr6gysmi" path="res://ui/Maintheme.tres" id="2_ux371"]
 [ext_resource type="PackedScene" uid="uid://coc73m8m31cjy" path="res://ui/pause_menu.tscn" id="3_ux371"]
 [ext_resource type="Script" uid="uid://x7saiqnw671w" path="res://ui/fakePlayer.gd" id="4_0k6bx"]
+[ext_resource type="PackedScene" uid="uid://cgt8lqwh2ct6s" path="res://street/testTilemap.tscn" id="4_j0m2k"]
 [ext_resource type="Texture2D" uid="uid://ched5ibtmwbq2" path="res://Assets/pogo.png" id="5_ka7ac"]
 [ext_resource type="Texture2D" uid="uid://cc6to084les21" path="res://Assets/ducky.png" id="6_5d78q"]
 
@@ -53,7 +54,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.38782567, 0.4196335, 0.37547132, 1)
+color = Color(0.23852143, 0.41968966, 0.6124099, 1)
+
+[node name="StreetTilemap" parent="ShaderRect" unique_id=1853189120 instance=ExtResource("4_j0m2k")]
+modulate = Color(1, 1, 1, 0.48235294)
+position = Vector2(234, 527)
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1717392032]
 layout_mode = 1

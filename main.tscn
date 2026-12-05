@@ -10,13 +10,58 @@
 [ext_resource type="Texture2D" uid="uid://c5eplamiswu2g" path="res://Assets/kenney/boxOpen.png" id="6_272bh"]
 [ext_resource type="Texture2D" uid="uid://b1oh2ttg3n5jv" path="res://Assets/keyset/cursor-movement.png" id="9_4c57u"]
 [ext_resource type="Texture2D" uid="uid://b8xmhfraeayji" path="res://Assets/keyset/space key.png" id="10_efxa6"]
+[ext_resource type="Texture2D" uid="uid://bqudxd6qdfxgn" path="res://Assets/postal service.png" id="11_efxa6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
 size = Vector2(404, 82)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dg77c"]
+size = Vector2(668, 82)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4c57u"]
+size = Vector2(78, 82)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yaehf"]
+size = Vector2(745, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vivmo"]
+size = Vector2(132, 123.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_074og"]
+size = Vector2(1526, 40.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2cqfq"]
+size = Vector2(369, 127.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ycdy4"]
+size = Vector2(242, 82)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efxa6"]
+size = Vector2(42, 523)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w48qg"]
+size = Vector2(42, 208.625)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t3m8t"]
+radius = 165.02727
+
 [node name="Main" type="Node2D" unique_id=487849491]
 texture_filter = 3
 script = ExtResource("1_0xm2m")
+
+[node name="Sky" type="CanvasLayer" parent="." unique_id=1225735444]
+layer = -2
+
+[node name="ColorRect" type="ColorRect" parent="Sky" unique_id=1924902545]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -667.0
+offset_right = 56.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.654902, 1, 1, 1)
 
 [node name="StreetTilemap" parent="." unique_id=1853189120 instance=ExtResource("2_7mycd")]
 texture_filter = 3
@@ -32,45 +77,98 @@ one_way_collision = true
 one_way_collision_margin = 18.0
 
 [node name="Shape2" type="CollisionShape2D" parent="Planet3" unique_id=178479822]
-position = Vector2(2439, -144)
-shape = SubResource("RectangleShape2D_1bvp3")
+position = Vector2(3257, 82)
+shape = SubResource("RectangleShape2D_dg77c")
 one_way_collision = true
 one_way_collision_margin = 100.0
 
 [node name="Shape3" type="CollisionShape2D" parent="Planet3" unique_id=712665749]
-position = Vector2(926, 145)
-shape = SubResource("RectangleShape2D_1bvp3")
+position = Vector2(1140, 3)
+shape = SubResource("RectangleShape2D_4c57u")
 one_way_collision = true
 one_way_collision_margin = 100.0
 
-[node name="Shape4" type="CollisionShape2D" parent="Planet3" unique_id=65783002]
-position = Vector2(454, -135)
-shape = SubResource("RectangleShape2D_1bvp3")
+[node name="Shape10" type="CollisionShape2D" parent="Planet3" unique_id=1374853589]
+position = Vector2(1664, 240)
+shape = SubResource("RectangleShape2D_4c57u")
+one_way_collision_margin = 100.0
+
+[node name="Shape9" type="CollisionShape2D" parent="Planet3" unique_id=1203423722]
+position = Vector2(755, 11)
+shape = SubResource("RectangleShape2D_4c57u")
 one_way_collision = true
 one_way_collision_margin = 100.0
 
-[node name="Shape5" type="CollisionShape2D" parent="Planet3" unique_id=1087606372]
-position = Vector2(330, -390)
-shape = SubResource("RectangleShape2D_1bvp3")
-one_way_collision = true
-one_way_collision_margin = 100.0
-
-[node name="Shape6" type="CollisionShape2D" parent="Planet3" unique_id=790207924]
-position = Vector2(855, -564)
-shape = SubResource("RectangleShape2D_1bvp3")
+[node name="Shape21" type="CollisionShape2D" parent="Planet3" unique_id=381792104]
+position = Vector2(949.5, 11)
+shape = SubResource("RectangleShape2D_yaehf")
 one_way_collision = true
 one_way_collision_margin = 100.0
 
 [node name="Shape7" type="CollisionShape2D" parent="Planet3" unique_id=748370928]
-position = Vector2(1982, -565)
-shape = SubResource("RectangleShape2D_1bvp3")
+position = Vector2(2991, -448)
+shape = SubResource("RectangleShape2D_vivmo")
+one_way_collision = true
+one_way_collision_margin = 100.0
+
+[node name="Shape20" type="CollisionShape2D" parent="Planet3" unique_id=1302002014]
+position = Vector2(3388, -233.375)
+shape = SubResource("RectangleShape2D_074og")
+one_way_collision = true
+one_way_collision_margin = 100.0
+
+[node name="Shape17" type="CollisionShape2D" parent="Planet3" unique_id=1935528727]
+position = Vector2(3768, -443)
+shape = SubResource("RectangleShape2D_vivmo")
+one_way_collision = true
+one_way_collision_margin = 100.0
+
+[node name="Shape19" type="CollisionShape2D" parent="Planet3" unique_id=664135066]
+position = Vector2(4593, -1138.75)
+shape = SubResource("RectangleShape2D_vivmo")
+one_way_collision = true
+one_way_collision_margin = 100.0
+
+[node name="Shape18" type="CollisionShape2D" parent="Planet3" unique_id=1619122318]
+position = Vector2(4594.5, -630.75)
+shape = SubResource("RectangleShape2D_2cqfq")
 one_way_collision = true
 one_way_collision_margin = 100.0
 
 [node name="Shape8" type="CollisionShape2D" parent="Planet3" unique_id=1963676634]
-position = Vector2(1682, -305)
-shape = SubResource("RectangleShape2D_1bvp3")
+position = Vector2(2497, 256)
+shape = SubResource("RectangleShape2D_ycdy4")
 one_way_collision = true
+one_way_collision_margin = 100.0
+
+[node name="Shape11" type="CollisionShape2D" parent="Planet3" unique_id=706193046]
+position = Vector2(1621, 488)
+shape = SubResource("RectangleShape2D_efxa6")
+one_way_collision_margin = 100.0
+
+[node name="Shape13" type="CollisionShape2D" parent="Planet3" unique_id=528929823]
+position = Vector2(2170, 595.3125)
+shape = SubResource("RectangleShape2D_w48qg")
+one_way_collision_margin = 100.0
+
+[node name="Shape14" type="CollisionShape2D" parent="Planet3" unique_id=464817616]
+position = Vector2(3574, 595.3125)
+shape = SubResource("RectangleShape2D_w48qg")
+one_way_collision_margin = 100.0
+
+[node name="Shape15" type="CollisionShape2D" parent="Planet3" unique_id=619194206]
+position = Vector2(4217, 595.3125)
+shape = SubResource("RectangleShape2D_w48qg")
+one_way_collision_margin = 100.0
+
+[node name="Shape16" type="CollisionShape2D" parent="Planet3" unique_id=1462052884]
+position = Vector2(4724, 595.3125)
+shape = SubResource("RectangleShape2D_w48qg")
+one_way_collision_margin = 100.0
+
+[node name="Shape12" type="CollisionShape2D" parent="Planet3" unique_id=1697157194]
+position = Vector2(-2128, 440)
+shape = SubResource("RectangleShape2D_efxa6")
 one_way_collision_margin = 100.0
 
 [node name="Player" parent="." unique_id=1518726815 instance=ExtResource("4_1bvp3")]
@@ -143,3 +241,16 @@ texture = ExtResource("9_4c57u")
 position = Vector2(895, 202)
 scale = Vector2(0.185, 0.185)
 texture = ExtResource("10_efxa6")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=592786704]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=837761528]
+position = Vector2(5053, -1418)
+shape = SubResource("CircleShape2D_t3m8t")
+
+[node name="PostalService" type="Sprite2D" parent="." unique_id=272528321]
+position = Vector2(5055.9995, -565)
+scale = Vector2(5.4062405, 5.4062405)
+texture = ExtResource("11_efxa6")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

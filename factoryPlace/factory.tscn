@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://p8t7ae2krxw"]
+
+[ext_resource type="Shader" uid="uid://vovxjb4f4k3r" path="res://factoryPlace/conveyor.gdshader" id="1_mna4t"]
+[ext_resource type="Texture2D" uid="uid://bxagnfguqjavh" path="res://Assets/factory floor.png" id="1_rl7wk"]
+[ext_resource type="Texture2D" uid="uid://bmi6p70ph32mo" path="res://Assets/conveyor rotate.png" id="2_iahvd"]
+[ext_resource type="Texture2D" uid="uid://c6ed3hvyevs1h" path="res://Assets/spookyBox.png" id="4_xs8hj"]
+[ext_resource type="PackedScene" uid="uid://bli8r52ijrgev" path="res://Player/player.tscn" id="5_2yp1d"]
+[ext_resource type="PackedScene" uid="uid://ddbiwlvra80pi" path="res://ui/text_construct.tscn" id="6_t2s5w"]
+
+[sub_resource type="Curve2D" id="Curve2D_rl7wk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t3m8t"]
+shader = ExtResource("1_mna4t")
+shader_parameter/speed = -1.9999996200000005
+shader_parameter/vertical = false
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t3m8t"]
+size = Vector2(523, 48)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_t3m8t"]
+a = Vector2(560, 380)
+b = Vector2(36, 353)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_2yp1d"]
+a = Vector2(560, 380)
+b = Vector2(736, 483)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_t2s5w"]
+a = Vector2(1122, 480)
+b = Vector2(736, 483)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_mi4gx"]
+a = Vector2(1122, 480)
+b = Vector2(1308, 359)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_qbns7"]
+a = Vector2(1596, 347)
+b = Vector2(1308, 359)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_opf0t"]
+a = Vector2(1596, 347)
+b = Vector2(1845, 474)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_woppm"]
+a = Vector2(2522, 452)
+b = Vector2(1845, 474)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_vv75n"]
+a = Vector2(2522, 452)
+b = Vector2(2873, 304)
+
+[node name="Factory" type="Node2D" unique_id=1741389525]
+texture_filter = 3
+
+[node name="FactoryFloor" type="Sprite2D" parent="." unique_id=2113026553]
+visible = false
+texture_repeat = 2
+position = Vector2(577, 316)
+texture = ExtResource("1_rl7wk")
+
+[node name="Sky" type="CanvasLayer" parent="." unique_id=632275665]
+layer = -2
+
+[node name="TextureRect" type="TextureRect" parent="Sky" unique_id=756504988]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_rl7wk")
+
+[node name="Conveyor Path" type="Path2D" parent="." unique_id=1768678987]
+curve = SubResource("Curve2D_rl7wk")
+
+[node name="SpookyBox" type="Sprite2D" parent="." unique_id=1136243746]
+position = Vector2(104, 492)
+scale = Vector2(8, 8)
+texture = ExtResource("4_xs8hj")
+hframes = 3
+frame = 1
+
+[node name="ConveyorBelt" type="Area2D" parent="." unique_id=91974226]
+
+[node name="ConveyorLine" type="Line2D" parent="ConveyorBelt" unique_id=1494797776]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_t3m8t")
+points = PackedVector2Array(31, 357, 160.85312, 361.94678, 556, 377, 730, 483, 1119, 480, 1302, 360, 1593, 347, 1835, 473, 2254, 488, 2518, 451, 2875, 302, 3090, 467)
+width = 40.0
+texture = ExtResource("2_iahvd")
+texture_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ConveyorBelt" unique_id=579421015]
+position = Vector2(295.5, 360)
+shape = SubResource("RectangleShape2D_t3m8t")
+
+[node name="Player" parent="." unique_id=1518726815 instance=ExtResource("5_2yp1d")]
+unique_name_in_owner = true
+position = Vector2(161, 300)
+
+[node name="TextConstruct" parent="." unique_id=96617565 instance=ExtResource("6_t2s5w")]
+visible = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2074049207]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1990675578]
+shape = SubResource("SegmentShape2D_t3m8t")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=3461214]
+shape = SubResource("SegmentShape2D_2yp1d")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=203306464]
+shape = SubResource("SegmentShape2D_t2s5w")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="." unique_id=421272461]
+shape = SubResource("SegmentShape2D_mi4gx")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="." unique_id=290801500]
+shape = SubResource("SegmentShape2D_qbns7")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="." unique_id=1833961457]
+shape = SubResource("SegmentShape2D_opf0t")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="." unique_id=1499612848]
+shape = SubResource("SegmentShape2D_woppm")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="." unique_id=107843413]
+shape = SubResource("SegmentShape2D_vv75n")
